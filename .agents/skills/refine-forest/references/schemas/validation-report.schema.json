@@ -1,0 +1,176 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "validation-report",
+  "type": "object",
+  "properties": {
+    "round": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[A-Z]+[0-9]+-(north|south|east|west|ground)$"
+    },
+    "reference": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "ImageGen",
+            "photograph"
+          ]
+        },
+        "image": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "type",
+        "image",
+        "sha256"
+      ],
+      "additionalProperties": true
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "value": {}
+        },
+        "required": [
+          "name",
+          "passed",
+          "value"
+        ],
+        "additionalProperties": true
+      },
+      "minItems": 1
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "eligible": {
+      "type": "boolean"
+    },
+    "before": {
+      "type": "object",
+      "properties": {
+        "empty": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gaps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "medianMs": {
+          "type": "number"
+        },
+        "p95Ms": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "empty",
+        "gaps",
+        "medianMs",
+        "p95Ms"
+      ],
+      "additionalProperties": true
+    },
+    "after": {
+      "type": "object",
+      "properties": {
+        "empty": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gaps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "medianMs": {
+          "type": "number"
+        },
+        "p95Ms": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "empty",
+        "gaps",
+        "medianMs",
+        "p95Ms"
+      ],
+      "additionalProperties": true
+    },
+    "comparisons": {
+      "type": "object",
+      "minProperties": 2
+    },
+    "tiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tile": {
+            "type": "string",
+            "pattern": "^[A-Z]+[0-9]+$"
+          },
+          "bounds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4
+          },
+          "neighbour": {
+            "type": "boolean"
+          },
+          "flags": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "tile",
+          "bounds",
+          "neighbour",
+          "flags"
+        ],
+        "additionalProperties": true
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "round",
+    "key",
+    "reference",
+    "checks",
+    "warnings",
+    "eligible",
+    "before",
+    "after",
+    "comparisons",
+    "tiles"
+  ],
+  "additionalProperties": true
+}

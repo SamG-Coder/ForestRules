@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "improvement-plan",
+  "type": "object",
+  "properties": {
+    "round": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "camera": {
+      "type": "string",
+      "pattern": "^[A-Z]+[0-9]+-(north|south|east|west|ground)$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "point": {
+      "type": "object",
+      "properties": {
+        "tile": {
+          "type": "string",
+          "pattern": "^[A-Z]+[0-9]+$"
+        },
+        "x": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "tile",
+        "x",
+        "z"
+      ],
+      "additionalProperties": true
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "acceptance": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "rollback": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "round",
+    "camera",
+    "title",
+    "point",
+    "observations",
+    "changes",
+    "acceptance",
+    "files",
+    "rollback"
+  ],
+  "additionalProperties": true
+}

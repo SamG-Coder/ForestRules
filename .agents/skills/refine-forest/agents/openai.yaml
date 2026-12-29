@@ -1,0 +1,4 @@
+interface:
+  display_name: "ForestRules"
+  short_description: "Inspect and refine forests using fresh camera evidence"
+  default_prompt: "Use $refine-forest to find weak grid views, generate a new photorealistic reference for each round, and verify the result from matched cameras."

@@ -1,0 +1,6 @@
+# Capture a grid and choose a fresh station
+
+1. Read the host adapter, active revision and saved decisions. Verify the capture fingerprint. Use metres, +X east and +Z south or an explicit conversion. Use the complete configured survey, including edge tiles. For a hectare, 10 m tiles and 0.5 m cells yield 100 tiles and 40,000 cells.
+2. Generate overhead, north, east, south, west and ground views plus depth, world normals, IDs, vegetation and elevation. Add ambient-only, unshadowed and roughness when available. Save original pixels, pose, projection, clipping planes, exposure, dimensions, seed, backend and encoding. Label contact sheets separately from measurement buffers.
+3. Examine ranked evidence from several sectors. Reject stale geometry or albedo. Exclude every tile previously used for a generated target, even if only its heading changes. Spread selections among directions and regions. Inspect the exact peak, the whole station and an opposite view. Select a different angle in the next round. When no fresh station remains, stop and report it.
+4. Lock the new camera against the accepted scene. Include a reverse angle, neighbours looking inward, previous failures, one quiet control and a short walking path. Save the input before changing the generator. Never use a user crop as an automatic measurement or an ImageGen input.

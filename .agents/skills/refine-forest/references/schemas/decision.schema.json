@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "decision",
+  "type": "object",
+  "properties": {
+    "round": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "choice": {
+      "enum": [
+        "keep",
+        "revert"
+      ]
+    },
+    "outcome": {
+      "type": "string",
+      "minLength": 1
+    },
+    "regressions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "next": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "round",
+    "choice",
+    "outcome",
+    "regressions",
+    "next"
+  ],
+  "additionalProperties": true
+}

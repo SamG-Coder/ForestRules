@@ -1,0 +1,3 @@
+# Ecology research
+
+For the named place and season, pair every claim with its scale and source. Find site-level descriptions of native trees, approximate age cohorts, ground flora, natural litter, moss, ferns, deadwood, canopy gaps and disturbance. Cross-check soils, drainage, rock type, climate, relief and slopes with appropriate surveys. Which quantities have measurements and which have only anecdotes? Give a plausible range and a procedural rule only where justified. Explicitly mark proxies, uncertainties, invented season details and unmeasured distributions. Verify image licences individually before collection.

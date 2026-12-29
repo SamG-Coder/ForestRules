@@ -1,0 +1,239 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "tile-report",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z]+[0-9]+$"
+    },
+    "bounds": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cells": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "means": {
+      "type": "object",
+      "properties": {
+        "slope": {
+          "type": "number"
+        },
+        "fold": {
+          "type": "number"
+        },
+        "vegetation": {
+          "type": "number"
+        },
+        "distance": {
+          "type": "number"
+        },
+        "light": {
+          "type": "number"
+        },
+        "unsuitable": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "slope",
+        "fold",
+        "vegetation",
+        "distance",
+        "light",
+        "unsuitable"
+      ],
+      "additionalProperties": true
+    },
+    "flags": {
+      "type": "object",
+      "properties": {
+        "empty": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "steep": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "folds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "objects": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pleats": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "empty",
+        "steep",
+        "steps",
+        "folds",
+        "objects",
+        "pleats"
+      ],
+      "additionalProperties": true
+    },
+    "peaks": {
+      "type": "object",
+      "properties": {
+        "distance": {
+          "type": "object",
+          "properties": {
+            "tile": {
+              "type": "string",
+              "pattern": "^[A-Z]+[0-9]+$"
+            },
+            "x": {
+              "type": "number"
+            },
+            "z": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "tile",
+            "x",
+            "z"
+          ],
+          "additionalProperties": true
+        },
+        "slope": {
+          "type": "object",
+          "properties": {
+            "tile": {
+              "type": "string",
+              "pattern": "^[A-Z]+[0-9]+$"
+            },
+            "x": {
+              "type": "number"
+            },
+            "z": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "tile",
+            "x",
+            "z"
+          ],
+          "additionalProperties": true
+        },
+        "fold": {
+          "type": "object",
+          "properties": {
+            "tile": {
+              "type": "string",
+              "pattern": "^[A-Z]+[0-9]+$"
+            },
+            "x": {
+              "type": "number"
+            },
+            "z": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "tile",
+            "x",
+            "z"
+          ],
+          "additionalProperties": true
+        },
+        "uv": {
+          "type": "object",
+          "properties": {
+            "tile": {
+              "type": "string",
+              "pattern": "^[A-Z]+[0-9]+$"
+            },
+            "x": {
+              "type": "number"
+            },
+            "z": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "tile",
+            "x",
+            "z"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "distance",
+        "slope",
+        "fold",
+        "uv"
+      ],
+      "additionalProperties": true
+    },
+    "trees": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "spacingCV": {
+          "type": "number"
+        },
+        "repeatedPose": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "count",
+        "spacingCV",
+        "repeatedPose"
+      ],
+      "additionalProperties": true
+    },
+    "counts": {
+      "type": "object"
+    },
+    "objectFlags": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "bounds",
+    "version",
+    "seed",
+    "cells",
+    "means",
+    "flags",
+    "peaks",
+    "trees",
+    "counts",
+    "objectFlags"
+  ],
+  "additionalProperties": true
+}
